@@ -99,9 +99,13 @@ const Login = () => {
         login(response.data.user, response.data.token);
         setMessage({ type: 'success', text: 'Login successful! Redirecting...' });
         
-        // Redirect to home after a short delay
+        // Check if user is admin and redirect accordingly
         setTimeout(() => {
-          navigate('/');
+          if (formData.email.toLowerCase().includes('admin')) {
+            navigate('/admin');
+          } else {
+            navigate('/');
+          }
         }, 1500);
       }
       

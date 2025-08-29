@@ -171,8 +171,8 @@ function Register() {
         </div>
         <div className="relative z-20 flex flex-col justify-between h-full p-12 text-white">
           <div className="max-w-md">
-            <h2 className="text-4xl font-bold mb-4">{carouselImages[currentImageIndex].title}</h2>
-            <p className="text-lg text-yellow-200">{carouselImages[currentImageIndex].description}</p>
+            <h2 className="text-4xl text-white font-bold mb-4">{carouselImages[currentImageIndex].title}</h2>
+            <p className="text-lg text-yellow-500">{carouselImages[currentImageIndex].description}</p>
           </div>
           <div className="space-y-6">
             <div className="flex justify-center space-x-3">

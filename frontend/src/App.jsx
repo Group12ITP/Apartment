@@ -16,6 +16,7 @@ import Login from './Components/Pages/Login';
 import Payment from './Components/Pages/PaymentDemo';
 import Users from './Components/Pages/Users';
 import PaymentRecords from './Components/Pages/PaymentRecords';
+import Admin from './Components/Pages/Admin';
 
 // Component to conditionally render navbar and footer
 function AppContent() {
@@ -23,10 +24,13 @@ function AppContent() {
   const isLoginPage = location.pathname === '/login';
   const isPaymentPage = location.pathname === '/payment';
   const isRegisterPage = location.pathname === '/register';
+  const isAdminPage = location.pathname === '/admin';
+  const isUsersPage = location.pathname === '/users';
+  const isPaymentRecordsPage = location.pathname === '/payment-records';
 
   return (
     <>
-      {!isLoginPage && !isRegisterPage && <Nav />}
+      {!isLoginPage && !isRegisterPage && !isAdminPage &&  !isPaymentRecordsPage && !isUsersPage && <Nav />}
       <Routes>
         <Route path='/' element={<Index />}></Route>
         <Route path='/about' element={<About />}></Route>
@@ -41,8 +45,9 @@ function AppContent() {
         <Route path='/payment' element={<Payment />}></Route>
         <Route path='/users' element={<Users />}></Route>
         <Route path='/payment-records' element={<PaymentRecords />}></Route>
+        <Route path='/admin' element={<Admin />}></Route>
       </Routes>
-      {!isLoginPage && !isPaymentPage && !isRegisterPage && <Footer />}
+      {!isLoginPage && !isPaymentPage && !isRegisterPage && !isAdminPage && <Footer />}
     </>
   );
 }

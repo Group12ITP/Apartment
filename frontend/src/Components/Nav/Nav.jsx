@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
-import { FaUser, FaSignOutAlt, FaCaretDown } from "react-icons/fa";
+import { FaUser, FaSignOutAlt, FaCaretDown, FaCog } from "react-icons/fa";
 import Bookmark from "../../assets/bookmark.svg";
 import "react-datepicker/dist/react-datepicker.css";
 import "../../../src/index.css";
@@ -107,33 +107,27 @@ function Nav() {
               Contact
             </Link>
           </li>
-          <li>
-            <Link
-              to="/users"
-              className="uppercase text-base text-yellow-500 hover:text-white transition px-4 py-2 lg:px-0 lg:py-0 block"
-            >
-              Users
-            </Link>
-          </li>
-
-
-
-          <li>
-            <Link
-              to="/users"
-              className="uppercase text-base text-yellow-500 hover:text-white transition px-4 py-2 lg:px-0 lg:py-0 block"
-            >
-              Users
-            </Link>
-          </li>
-          <li>
-            <Link
-              to="/payment-records"
-              className="uppercase text-base text-yellow-500 hover:text-white transition px-4 py-2 lg:px-0 lg:py-0 block"
-            >
-              Payments
-            </Link>
-          </li>
+          {/* Admin-only links */}
+          {isAuthenticated() && user?.gmail?.toLowerCase().includes('admin') && (
+            <>
+              <li>
+                <Link
+                  to="/users"
+                  className="uppercase text-base text-yellow-500 hover:text-white transition px-4 py-2 lg:px-0 lg:py-0 block"
+                >
+                  Users
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/payment-records"
+                  className="uppercase text-base text-yellow-500 hover:text-white transition px-4 py-2 lg:px-0 lg:py-0 block"
+                >
+                  Payments
+                </Link>
+              </li>
+            </>
+          )}
           <li>
             <Link
               to="/payment"
@@ -201,6 +195,16 @@ function Nav() {
                     <p className="text-sm font-medium text-gray-900">{user?.name}</p>
                     <p className="text-xs text-gray-500">{user?.gmail}</p>
                   </div>
+                  {user?.gmail?.toLowerCase().includes('admin') && (
+                    <Link
+                      to="/admin"
+                      className="w-full flex items-center gap-2 px-4 py-2 text-sm text-blue-600 hover:bg-blue-50 transition-colors duration-200"
+                      onClick={() => setShowUserMenu(false)}
+                    >
+                      <FaCog className="w-4 h-4" />
+                      Admin Panel
+                    </Link>
+                  )}
                   <button
                     onClick={handleLogout}
                     className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors duration-200"
@@ -230,64 +234,118 @@ function Nav() {
 
         {/* modal form */}
         {isModalOpen && (
-          <div className="fixed inset-0 z-[999] flex items-center justify-center bg-[rgba(32,79,94,0.9)]">
-            <div className="bg-white w-full max-w-[500px] p-[40px] rounded-[15px] shadow-lg relative">
+          <div className="fixed inset-0 z-[999] flex items-center justify-center bg-[rgba(0,0,0,0.85)]">
+            <div className="bg-[#1e293b] w-full max-w-[500px] p-[40px] rounded-[15px] shadow-xl relative max-h-[90vh] overflow-y-auto">
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="absolute hover:bg-[#ecb934] hover:text-white transition duration-300 top-4 right-4 rounded-[50%] w-[50px] h-[50px] text-xl text-black font-bold bg-[#eafbfb] flex items-center justify-center"
+                className="absolute hover:bg-red-500 hover:text-white transition duration-300 top-4 right-4 rounded-full w-[50px] h-[50px] text-xl text-gray-200 font-bold bg-[#334155] flex items-center justify-center"
               >
                 <span className="bi bi-x-lg"></span>
               </button>
-              <h2 className="text-3xl font-semibold mb-12">Search</h2>
+
+              <h2 className="text-3xl font-semibold mb-12 text-gray-100">
+                Book Your Apartment
+              </h2>
+
               <form className="space-y-6">
+                {/* Check-in */}
                 <div className="mb-6 relative">
-                  <label className="block text-sm font-medium text-[#204f5e] tracking-widest uppercase mb-2">
+                  <label className="block text-sm font-medium text-gray-300 tracking-widest uppercase mb-2">
                     Check-in
                   </label>
-                  <div className="relative ">
+                  <div className="relative">
                     <DatePicker
                       selected={checkInDate}
                       onChange={(date) => setCheckInDate(date)}
                       placeholderText="Select Check-in Date"
-                      className="w-full p-3 h-[60px] bg-[#eafbfb] rounded border border-[#d5f1f1] outline-none pr-10"
+                      className="w-full p-3 h-[60px] bg-[#0f172a] text-gray-100 rounded border border-[#334155] outline-none pr-10"
                       dateFormat="dd/MM/yyyy"
                     />
-                    <i className="ri-calendar-line absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+                    <i className="ri-calendar-line absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                   </div>
                 </div>
 
+                {/* Check-out */}
                 <div className="mb-6 relative">
-                  <label className="block text-sm font-medium text-[#204f5e] tracking-widest uppercase mb-2">
+                  <label className="block text-sm font-medium text-gray-300 tracking-widest uppercase mb-2">
                     Check-out
                   </label>
                   <div className="relative">
                     <DatePicker
                       selected={checkOutDate}
                       onChange={(date) => setCheckOutDate(date)}
-                      placeholderText="Select Date"
-                      className="w-full p-3 h-[60px] bg-[#eafbfb] rounded border border-[#d5f1f1] outline-none pl-10"
+                      placeholderText="Select Check-out Date"
+                      className="w-full p-3 h-[60px] bg-[#0f172a] text-gray-100 rounded border border-[#334155] outline-none pr-10"
                       dateFormat="dd/MM/yyyy"
                     />
-                    <i className="ri-calendar-line absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+                    <i className="ri-calendar-line absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                   </div>
                 </div>
 
+                {/* Adults */}
                 <div className="mb-6 relative">
-                  <label className="block text-sm font-medium text-[#204f5e] tracking-widest uppercase mb-2">
+                  <label className="block text-sm font-medium text-gray-300 tracking-widest uppercase mb-2">
                     Adults
                   </label>
                   <input
                     type="number"
                     placeholder="0"
                     min="1"
-                    className="w-full p-3 h-[60px] bg-[#eafbfb] rounded border border-[#d5f1f1] outline-none"
+                    className="w-full p-3 h-[60px] bg-[#0f172a] text-gray-100 rounded border border-[#334155] outline-none"
                   />
                 </div>
+
+                {/* Children */}
+                <div className="mb-6 relative">
+                  <label className="block text-sm font-medium text-gray-300 tracking-widest uppercase mb-2">
+                    Children
+                  </label>
+                  <input
+                    type="number"
+                    placeholder="0"
+                    min="0"
+                    className="w-full p-3 h-[60px] bg-[#0f172a] text-gray-100 rounded border border-[#334155] outline-none"
+                  />
+                </div>
+
+                {/* Apartment type */}
+                <div className="mb-6 relative">
+                  <label className="block text-sm font-medium text-gray-300 tracking-widest uppercase mb-2">
+                    Apartment Type
+                  </label>
+                  <select className="w-full p-3 h-[60px] bg-[#0f172a] text-gray-100 rounded border border-[#334155] outline-none">
+                    <option>Studio</option>
+                    <option>1 Bedroom</option>
+                    <option>2 Bedrooms</option>
+                    <option>3 Bedrooms</option>
+                    <option>Luxury Suite</option>
+                    <option>Penthouse</option>
+                    <option>Duplex</option>
+                    <option>Villa</option>
+                    <option>Loft</option>
+                    <option>Townhouse</option>
+                  </select>
+                </div>
+
+                {/* Special Requests */}
+                
+                <div className="mb-6 relative">
+                  <label className="block text-sm font-medium text-gray-300 tracking-widest uppercase mb-2">
+                    Special Requests
+                  </label>
+                  <textarea
+                    placeholder="Any additional needs?"
+                    className="w-full p-3 bg-[#0f172a] text-gray-100 rounded border border-[#334155] outline-none"
+                    rows="3"
+                  ></textarea>
+                </div>
+
+                {/* Submit */}
                 <button
                   type="submit"
-                  className="bg-sky-400 hover:bg-sky-500 text-white py-3 px-5 rounded-full w-full uppercase tracking-widest transition-colors duration-300"
+                  className="bg-sky-600 hover:bg-sky-500 text-white py-3 px-5 rounded-full w-full uppercase tracking-widest transition-colors duration-300"
                 >
-                  Search
+                  Book Now
                 </button>
               </form>
             </div>

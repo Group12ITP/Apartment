@@ -155,6 +155,8 @@ const Users = () => {
 
   return (
     <div className="min-h-screen bg-black py-8">
+      
+      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div 
@@ -162,8 +164,8 @@ const Users = () => {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">User Management</h1>
-          <p className="text-gray-600">Manage and view all registered users</p>
+          <h1 className="text-3xl font-bold text-white mb-2">User Management</h1>
+          <p className="text-yellow-500">Manage and view all registered users</p>
         </motion.div>
 
         {/* Statistics Cards */}

@@ -1,17 +1,11 @@
 import React, { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import sectionElement from "../../assets/section-element.png";
 import element1 from "../../assets/element-1.png";
 import element2 from "../../assets/element-2.png";
 import element3 from "../../assets/element-3.png";
 
-import blog6 from "../../assets/blog-12.jpg";
-import blog1 from "../../assets/blog-2.jpg";
-import blog2 from "../../assets/blog-3.jpg";
-import blog3 from "../../assets/blog-4.jpg";
-import blog4 from "../../assets/blog-5.jpg";
-import blog5 from "../../assets/blog-6.jpg";
 import avatar from "../../assets/review-7.jpg";
 
 function Blogs() {
@@ -19,36 +13,19 @@ function Blogs() {
     <>
       {/* Hero Banner */}
       <div className="section-banner mt-5 pt-6 relative flex items-center justify-center bg-gradient-to-br from-[#1a1a1a] via-[#222831] to-[#0f0f0f] min-h-[60vh]">
-        <img
-          src={sectionElement}
-          className="w-full h-full section-banner-element1 absolute opacity-20"
-          alt=""
-        />
-        <img
-          src={sectionElement}
-          className="w-full h-full section-banner-element2 absolute opacity-20"
-          alt=""
-        />
-        <img
-          src={element1}
-          className="w-full h-full section-banner-element3 absolute opacity-20"
-          alt=""
-        />
-        <img
-          src={element2}
-          className="w-full h-full section-banner-element4 absolute opacity-20"
-          alt=""
-        />
-        <img
-          src={element3}
-          className="w-full h-full section-banner-element5 absolute opacity-20"
-          alt=""
-        />
+        <img src={sectionElement} className="w-full h-full section-banner-element1 absolute opacity-20" alt="" />
+        <img src={sectionElement} className="w-full h-full section-banner-element2 absolute opacity-20" alt="" />
+        <img src={element1} className="w-full h-full section-banner-element3 absolute opacity-20" alt="" />
+        <img src={element2} className="w-full h-full section-banner-element4 absolute opacity-20" alt="" />
+        <img src={element3} className="w-full h-full section-banner-element5 absolute opacity-20" alt="" />
 
         <div className="section-banner-content flex items-center flex-col text-center z-[55]">
           <h1 className="text-7xl font-semibold text-white">Our Blogs</h1>
           <div className="mt-10 bg-[#eab308] w-[250px] p-2 text-xl rounded text-black font-medium">
-            <Link to="/" className='hover:text-white transition-colors'>Home</Link> &nbsp; / &nbsp;
+            <Link to="/" className="hover:text-white transition-colors">
+              Home
+            </Link>{" "}
+            &nbsp; / &nbsp;
             <span className="text-black">Blogs</span>
           </div>
         </div>
@@ -66,21 +43,26 @@ function Blogs() {
               Popular Publications
             </h2>
           </div>
-          
+
           {/* Blog grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             {[
               {
-                image: blog1,
-                date: "15-02-2025",
-                title: "The best travel insurance company for your holiday trip.",
-                excerpt: "Discover the essential tips and recommendations for choosing the perfect travel insurance that will protect your journey and give you peace of mind."
+                image:
+                  "https://images.unsplash.com/photo-1705681948348-a449961555dd?q=80&w=1025&auto=format&fit=crop",
+                date: "14-08-2025",
+                title:
+                  "Choosing the Right Countryside Apartment: Space, View, and Access",
+                excerpt:
+                  "A practical framework to evaluate rural apartments—floor plans, natural light, outdoor access, and proximity to trails—so every stay feels like home.",
               },
               {
-                image: blog2,
-                date: "12-03-2025",
-                title: "Ultimate guide to Travelling when you have no money.",
-                excerpt: "Learn how to explore the world on a budget with our comprehensive guide to affordable travel without compromising on experiences."
+                image:
+                  "https://images.unsplash.com/photo-1624204386084-dd8c05e32226?w=600&auto=format&fit=crop&q=60",
+                date: "07-08-2025",
+                title: "Amenities that Matter in Rural Serviced Apartments",
+                excerpt:
+                  "From full kitchens to private terraces and secure parking—learn which amenities improve comfort, productivity, and family-friendly stays.",
               },
             ].map((item, index) => (
               <div
@@ -105,15 +87,15 @@ function Blogs() {
                     <span>•</span>
                     <span>{item.date}</span>
                   </div>
-                  
+
                   <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-[#eab308] transition-colors">
                     {item.title}
                   </h3>
-                  
+
                   <p className="text-gray-300 text-sm mb-4 leading-relaxed">
                     {item.excerpt}
                   </p>
-                  
+
                   <div className="flex items-center justify-between">
                     <Link
                       to={`/blogs/${index + 1}`}
@@ -132,27 +114,32 @@ function Blogs() {
 
           {/* More Blog Posts */}
           <div className="mt-16">
-            <h3 className="text-2xl font-semibold text-white mb-8 text-center">Latest Articles</h3>
+            <h3 className="text-2xl font-semibold text-white mb-8 text-center">
+              Latest Articles
+            </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
                 {
-                  image: blog3,
+                  image:
+                    "https://images.unsplash.com/photo-1680416124510-5eae1beca412?w=600&auto=format&fit=crop&q=60",
                   date: "10-03-2025",
-                  title: "Top 10 Beach Destinations for 2025",
-                  category: "Travel Tips"
+                  title: "Top 10 Apartment Stays for 2025",
+                  category: "Apartment Living",
                 },
                 {
-                  image: blog4,
+                  image:
+                    "https://images.unsplash.com/photo-1730819852720-cf8a9c422ba6?w=600&auto=format&fit=crop&q=60",
                   date: "08-03-2025",
-                  title: "Luxury Hotel Amenities You Should Know",
-                  category: "Luxury"
+                  title: "Must-Have Amenities in Modern Apartments",
+                  category: "Lifestyle",
                 },
                 {
-                  image: blog5,
+                  image:
+                    "https://images.unsplash.com/photo-1580041065738-e72023775cdc?w=600&auto=format&fit=crop&q=60",
                   date: "05-03-2025",
-                  title: "Sustainable Tourism: Eco-Friendly Travel",
-                  category: "Sustainability"
-                }
+                  title: "Eco-Friendly Apartment Rentals: A Sustainable Choice",
+                  category: "Sustainability",
+                },
               ].map((item, index) => (
                 <div
                   key={index}
@@ -172,11 +159,11 @@ function Blogs() {
                       </span>
                       <span className="text-xs text-gray-400">{item.date}</span>
                     </div>
-                    
+
                     <h4 className="text-lg font-semibold text-white mb-2 group-hover:text-[#eab308] transition-colors">
                       {item.title}
                     </h4>
-                    
+
                     <Link
                       to={`/blogs/${index + 3}`}
                       className="text-[#eab308] hover:text-[#fbbf24] text-sm font-medium transition-colors inline-flex items-center"
