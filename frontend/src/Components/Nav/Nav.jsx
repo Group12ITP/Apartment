@@ -1,44 +1,28 @@
 /* Nav.jsx */
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+<<<<<<< HEAD
 import { AuthContext } from "../../context/AuthContext";
 import { FaUser, FaSignOutAlt, FaCaretDown, FaCog } from "react-icons/fa";
+=======
+>>>>>>> ae8d78ac565e7d8d6ab884dce02f9ff277b44841
 import Bookmark from "../../assets/bookmark.svg";
 import "react-datepicker/dist/react-datepicker.css";
 import "../../../src/index.css";
 import DatePicker from "react-datepicker";
 
 function Nav() {
-  const { user, logout, isAuthenticated } = useContext(AuthContext);
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [checkInDate, setCheckInDate] = useState(null);
   const [checkOutDate, setCheckOutDate] = useState(null);
-  const [showUserMenu, setShowUserMenu] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  // Close user menu when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (showUserMenu && !event.target.closest('.user-menu-container')) {
-        setShowUserMenu(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [showUserMenu]);
-
-  const handleLogout = () => {
-    logout();
-    setShowUserMenu(false);
-  };
 
   return (
     <>
@@ -47,7 +31,10 @@ function Nav() {
         className={`navbar bg-[#1a1a1a]  px-8 lg:px-16 h-24 w-full fixed top-5 left-0 lg:left-10 rounded-2xl lg:w-[calc(100%-5rem)] flex justify-between items-center z-50 transition-all duration-300`}
       >
         {/* logo */}
-        <Link to="/" className="text-2xl font-bold text-white font-bricolage mr-10">
+        <Link
+          to="/"
+          className="text-2xl font-bold text-white font-bricolage mr-10"
+        >
           Heaven<span className="text-yellow-500">Pin</span>
         </Link>
 
@@ -88,7 +75,7 @@ function Nav() {
               to="/rooms"
               className="uppercase text-base text-yellow-500 hover:text-white transition px-4 py-2 lg:px-0 lg:py-0 block"
             >
-              Rooms
+              Apartments
             </Link>
           </li>
           <li>
@@ -107,6 +94,7 @@ function Nav() {
               Contact
             </Link>
           </li>
+<<<<<<< HEAD
           {/* Admin-only links */}
           {isAuthenticated() && user?.gmail?.toLowerCase().includes('admin') && (
             <>
@@ -128,6 +116,24 @@ function Nav() {
               </li>
             </>
           )}
+=======
+          <li>
+            <Link
+              to="/login"
+              className="uppercase text-base text-yellow-500 hover:text-white transition px-4 py-2 lg:px-0 lg:py-0 block"
+            >
+              Login
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/register"
+              className="uppercase text-base text-yellow-500 hover:text-white transition px-4 py-2 lg:px-0 lg:py-0 block"
+            >
+              Register
+            </Link>
+          </li>
+>>>>>>> ae8d78ac565e7d8d6ab884dce02f9ff277b44841
           <li>
             <Link
               to="/payment"
@@ -136,28 +142,6 @@ function Nav() {
               Payment
             </Link>
           </li>
-          
-          {/* Show login/register only when not authenticated */}
-          {!isAuthenticated() && (
-            <>
-              <li>
-                <Link
-                  to="/login"
-                  className="uppercase text-base text-yellow-500 hover:text-white transition px-4 py-2 lg:px-0 lg:py-0 block"
-                >
-                  Login
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/register"
-                  className="uppercase text-base text-yellow-500 hover:text-white transition px-4 py-2 lg:px-0 lg:py-0 block"
-                >
-                  Register
-                </Link>
-              </li>
-            </>
-          )}
         </ul>
 
         {/* right‑side buttons */}
@@ -174,6 +158,7 @@ function Nav() {
             <span className="hidden xl:block">Book&nbsp;Now</span>
           </button>
 
+<<<<<<< HEAD
           {/* User Menu - Show when authenticated */}
           {isAuthenticated() && (
             <div className="relative user-menu-container">
@@ -217,6 +202,8 @@ function Nav() {
             </div>
           )}
 
+=======
+>>>>>>> ae8d78ac565e7d8d6ab884dce02f9ff277b44841
           {/* mobile menu toggle */}
           <div className="lg:hidden block">
             <button

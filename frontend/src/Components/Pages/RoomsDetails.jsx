@@ -65,6 +65,7 @@ function RoomsDetails() {
         />
 
         <div className="section-banner-content flex items-center flex-col text-center z-[55]">
+<<<<<<< HEAD
           <h1 className="text-7xl font-semibold text-yellow-400">
             Get your <br /> dream Room
           </h1>
@@ -74,6 +75,14 @@ function RoomsDetails() {
             </Link>{" "}
             &nbsp; / &nbsp;
             <span className="text-gray-300">RoomsDetails</span>
+=======
+          <h1 className="text-7xl font-semibold">
+            Choose your <br /> dream Apartment
+          </h1>
+          <div className="mt-10 bg-[#d5f1f1] w-[250px] p-2 text-xl rounded">
+            <Link to="/">Home</Link> &nbsp; / &nbsp;
+            <span className="text-gray-500">ApartmentDetails</span>
+>>>>>>> ae8d78ac565e7d8d6ab884dce02f9ff277b44841
           </div>
         </div>
       </div>
@@ -278,6 +287,7 @@ function RoomsDetails() {
               </h2>
               <div className="w-full rounded-xl overflow-hidden shadow-md">
                 <iframe
+<<<<<<< HEAD
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63321.33843762818!2d79.8282703!3d6.9319642!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2594c9c9f3f6f%3A0xa1c8cb1c49f0a2b1!2sPort%20City%20Colombo!5e0!3m2!1sen!2slk!4v1690000000002!5m2!1sen!2slk"
                   width="100%"
                   height="450"
@@ -291,6 +301,9 @@ function RoomsDetails() {
               <div className="w-full rounded-xl overflow-hidden shadow-md">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126327.30872626532!2d80.7214975!3d6.8021585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae3a3bfc63c2b2d%3A0x9d3b2d69f6c7f3f6!2sHorton%20Plains%20National%20Park!5e0!3m2!1sen!2slk!4v1690000000003!5m2!1sen!2slk"
+=======
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126264.47339565857!2d80.7832!3d6.9483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae173c19decb3b7%3A0x1f67d51d4045e97f!2sNuwara+Eliya!5e0!3m2!1sen!2slk!4v1690000000000!5m2!1sen!2slk"
+>>>>>>> ae8d78ac565e7d8d6ab884dce02f9ff277b44841
                   width="100%"
                   height="450"
                   style={{ border: 0 }}
@@ -312,7 +325,7 @@ function RoomsDetails() {
             </div>
             <div className="flex justify-around bg-gray-700 py-3 rounded-xl text-white font-medium text-sm">
               <div className="flex items-center gap-2">
-                <i className="ri-user-line text-lg"></i> Adults: {room.adults}
+                <i className="ri-user-line text-lg"></i> Per Person: {room.forPerson}
               </div>
               <div className="flex items-center gap-2">
                 <i className="ri-aspect-ratio-line text-lg"></i> Size:{" "}

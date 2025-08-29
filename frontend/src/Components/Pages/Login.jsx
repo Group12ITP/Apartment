@@ -1,13 +1,9 @@
-import React, { useState, useEffect, useContext } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { FaEye, FaEyeSlash, FaGoogle, FaFacebook, FaEnvelope, FaLock, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
-import { AuthContext } from '../../context/AuthContext';
-import axios from 'axios';
 import './Login.css';
 
 const Login = () => {
-  const { login } = useContext(AuthContext);
-  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -88,12 +84,10 @@ const Login = () => {
     setMessage({ type: '', text: '' });
     
     try {
-      // Make API call to backend
-      const response = await axios.post('http://localhost:4000/api/users/login', {
-        gmail: formData.email,
-        password: formData.password
-      });
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1500));
       
+<<<<<<< HEAD
       if (response.data.token && response.data.user) {
         // Login successful
         login(response.data.user, response.data.token);
@@ -108,11 +102,19 @@ const Login = () => {
           }
         }, 1500);
       }
+=======
+      // Handle login logic here
+      console.log('Login attempt:', formData);
+      
+      // For demo purposes, show success message
+      setMessage({ type: 'success', text: 'Login successful! Redirecting...' });
+      
+      // In real app, you would redirect here
+      // navigate('/dashboard');
+>>>>>>> ae8d78ac565e7d8d6ab884dce02f9ff277b44841
       
     } catch (error) {
-      console.error('Login error:', error);
-      const errorMessage = error.response?.data?.error || 'Login failed. Please try again.';
-      setMessage({ type: 'error', text: errorMessage });
+      setMessage({ type: 'error', text: 'Login failed. Please try again.' });
     } finally {
       setIsLoading(false);
     }
